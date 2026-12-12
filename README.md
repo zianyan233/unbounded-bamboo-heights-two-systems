@@ -1,5 +1,7 @@
 # Unbounded Bamboo Heights in 2-Systems
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133659.svg)](https://doi.org/10.5281/zenodo.25133659)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Preprint, December 2026
 
 [Read the paper](paper/main.pdf) · [TeX](paper/main.tex) · [Formal theorem](lean/Unbounded.lean) · [Verification notes](verification/REVIEW.md)
