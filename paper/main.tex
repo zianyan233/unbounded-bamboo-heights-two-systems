@@ -1,0 +1,194 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=27mm,right=27mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A54}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Unbounded Bamboo Heights in 2-Systems},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sct}[2]{\par\vspace{3pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\II}{\mathcal I}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\miss}{\operatorname{miss}}
+\newcommand{\blk}{\operatorname{blk}}
+\newcommand{\refp}{\textcolor{accent}{[1]}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Unbounded Bamboo Heights in 2-Systems}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Combinatorial perpetual scheduling\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11.45pt}{14.9pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}
+\par\vspace{5pt}
+{\huge\color{ink}\bfseries Unbounded Bamboo Heights in 2-Systems}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small 0009-0002-0915-1481}
+
+\lead{Abstract.} Can the maximum height in combinatorial bamboo garden trimming be bounded solely in terms of the rank ratio of the underlying independence system? No: even with all growth rates equal to \(1/2\), the optimum is unbounded on 2-systems. In fact, for every integer \(D\ge2\) the examples can be made to satisfy \((D+1)|I|\ge D|S|\) for every maximal independent subset \(I\) of every restriction \(S\). The construction forces one more cut in a minimum cover at each level, while keeping a distribution on legal cuts with every point covered with probability at least \(D/(D+1)\). It answers Open Problem 2 of Mendoza-Cadena, Merino, Nielsen and Schewior (ICALP 2026).
+
+\sct{1}{The question and the answer}
+Let \(E\) be a finite nonempty set and let \(\II\subseteq 2^E\) be a nonempty downward-closed family. Members of \(\II\) are called independent sets or legal cuts. We use the following division-free definition of an \(\ell\)-system: for all \(S\subseteq E\) and all inclusion-maximal independent subsets \(I,J\) of \(S\),
+\[
+                    |J|\le\ell |I|. \tag{1}
+\]
+Thus the larger size is compared to the smaller. The prose before Open Problem 2 in \refp\ reverses this ratio, but its examples and characterization of 1-systems as matroids indicate (1). We prove the assertion for the restrictive reading (1), without using the reversal.
+
+In combinatorial bamboo garden trimming (CBGT), a nonnegative rational growth vector \(g\) is normalized if it is a convex combination of incidence vectors of legal cuts. Starting from zero, all points grow by their respective rates each day, then the points in one legal cut are reset to zero. An infinite schedule is evaluated by its worst height \emph{after growth and before cutting}, over all days and points. Normalization constrains the instance, not the sequence of cuts.
+
+Theorem 3.1 of \refp\ gives a height bound of 2 for matroids. For unrestricted independence systems the worst-case order is logarithmic in \(|E|\). Their Open Problem 2 asks if some function of \(\ell\) alone bounds the height attainable on every normalized \(\ell\)-system.
+
+\lead{Theorem 1.} \emph{For all integers \(D\ge2\) and \(k\ge0\), there is a normalized instance with constant growth rate \(r=1-1/D\) such that}
+\[
+ D|S|\le(D+1)|I|\quad\text{for every \(S\subseteq E\) and maximal independent \(I\subseteq S\),}
+\]
+\emph{and the optimum height is exactly \((k+1)r\), attained by a periodic schedule.}
+
+Indeed, set \(D=2\). Then (1) holds with \(\ell=2\), and no fixed value of \(f(2)\) can suffice. More generally, the ratio bound \(1+1/D\) may be arbitrarily close to one. The separate algorithmic question for matroids (Open Problem 1) is not addressed.
+
+\newpage
+\sct{2}{Omitting a whole copy}
+Fix \(D\ge2\). At depth zero, \(\GG_0\) consists of a single point and both its subsets are legal. Given \(\GG_k=(E_k,\II_k)\) of size \(n=n_k=|E_k|\), form
+\[
+ b=Dn+2,\qquad E_{k+1}=\{0,\ldots,b-1\}\times E_k.
+\]
+For \(A\subseteq E_{k+1}\), write \(A_i=\{x:(i,x)\in A\}\). Set
+\[
+ A\in\II_{k+1}
+ \quad\Longleftrightarrow\quad
+ (\forall i,\ A_i\in\II_k)\quad\text{and}\quad(\exists i,\ A_i=\varnothing).
+ \tag{2}
+\]
+This gives a nonempty hereditary family: passing to a subset preserves legality in each copy and leaves any empty copy empty. Every singleton is legal, since \(b\ge2\).
+
+The omission in (2) creates a problem for a cover: one cut is useless on a whole copy of the preceding instance. The danger is that it could also create a small maximal set. To control this, we count how many individual points a partial cut prevents us from adding.
+
+\lead{Lemma 2 (one unit of slack).} \emph{For each legal \(A\) at every depth, write}
+\[
+ B(A)=\{x\in E:A\cup\{x\}\notin\II\}.
+ \qquad\text{\emph{Then}}\qquad
+ D|B(A)|+\mathbf1_{A\ne\varnothing}\le |A|. \tag{3}
+\]
+
+\lead{Proof.} At depth zero \(B(A)\) is empty and the assertion follows. Suppose (3) holds for the child system on \(n\) points and let \(A\) be legal in the parent. If a copy \(i\) has some \emph{other} empty copy, adding a point to \(i\) preserves an omission, so the points blocked in \(i\) are precisely \(B(A_i)\) computed in the child.
+
+If at least two copies are empty, this applies to every \(i\). Summing (3) over all children gives
+\[
+ D|B(A)|+\#\{i:A_i\ne\varnothing\}\le|A|,
+\]
+which suffices. Otherwise exactly one copy \(j\) is empty, and all its \(n\) points are blocked. Each of the other \(b-1\) copies contributes one unit of slack. Hence
+\[
+ D|B(A)|=Dn+\sum_{i\ne j} D|B(A_i)|
+ \le Dn+|A|-(b-1)=|A|-1.
+\]
+This is the reason for the branching factor \(Dn+2\). \qend
+
+\lead{Corollary 3.} \emph{Every inclusion-maximal independent \(I\) in \(S\) satisfies \(D|S|\le(D+1)|I|\).}
+
+\lead{Proof.} All points of \(S\) outside \(I\) lie in \(B(I)\). Apply (3) to get \(D(|S|-|I|)\le|I|\). The argument includes \(S=\varnothing\), and uses no assumption that a cut is maximal in the whole system. \qend
+
+\lead{Why a weaker induction does not suffice.} Simply assuming \(D|B(A_i)|\le |A_i|\) leaves no room for the cost of the last empty copy. The extra term in (3) pays for it and also passes one unit on to the next level.
+
+\newpage
+\sct{3}{Covers and normalized growth rates}
+Let \(\chi_k\) be the least number of legal cuts whose union is \(E_k\). The cuts need not be disjoint. Let \(w_k\) be the maximum size of one legal cut.
+
+\lead{Lemma 4.} \emph{The integral covering number is \(\chi_k=k+1\).}
+
+\lead{Proof.} At depth zero one cut is necessary and sufficient. Given a cover of the parent by \(m\) cuts, any chosen cut misses a whole copy. The \(m-1\) remaining cuts restrict there to a cover by legal child cuts, so \(m\ge\chi_k+1\).
+
+Conversely, take a cover \(C_0,\ldots,C_{m-1}\) of the child of minimum size \(m=\chi_k\). As every singleton is legal, \(m\le n<b\). For each \(j<m\), form a parent cut equal to \(C_j\) in every copy except copy \(j\), where it is empty. The final cut places \(C_j\) in copy \(j\) for \(j<m\), and is empty in all other copies. In particular it misses copy \(m\). These \(m+1\) cuts are legal and restore the entire cover in each copy. \qend
+
+\lead{Lemma 5.} \emph{The normalized common rational rates are exactly \(0\le r\le w_k/n_k\), where}
+\[
+ n_k=\frac{(D+1)^{2^k}-1}{D},\qquad
+ w_k=(D+1)^{2^k-1}.
+ \tag{4}
+\]
+\emph{In particular \(w_k/n_k>D/(D+1)>1-1/D\).}
+
+\lead{Proof.} At the start \(n_0=w_0=1\). Equation (2) gives \(n_{k+1}=bn_k\) and \(w_{k+1}=(b-1)w_k\): leave one copy empty and use a largest cut in each of the others. Now
+\[
+ D n_{k+1}+1=(D n_k+1)^2,\qquad w_{k+1}=(D n_k+1)w_k,
+\]
+which gives (4) and the stated inequalities.
+
+For each point \(z\in E_k\), construct a largest cut \(C(z)\). At depth zero take the singleton. At the next level \(C((i,z))\) omits copy \(i\) and places \(C(z)\) in every other copy. Thus \(x\in C(z)\) if and only if \(z\in C(x)\): in tuple notation all corresponding coordinates must differ. Every row and every column of the incidence matrix has \(w_k\) ones.
+
+For a common rate \(r\) in the proposed interval give each indexed cut mass \(r/w_k\), and give \(\varnothing\) the remaining mass \(1-n_kr/w_k\), aggregating repeated cuts if necessary. Each point has marginal \(r\). Conversely, every distribution of legal cuts of common marginal \(r\) has expected size \(n_kr\), which cannot exceed \(w_k\). \qend
+
+\lead{Fractional covering.} If nonnegative weights on cuts must sum to at least one at every point, the minimum total weight is \(n_k/w_k<(D+1)/D\). Indeed the indexed cuts with weight \(1/w_k\) attain the counting lower bound. This stays bounded while the integral covering number increases by one at every step.
+
+\newpage
+\sct{4}{Exact scheduling cost}
+Let \(s_t\) be the legal cut on day \(t+1\), so \(t\) starts at zero. For a point \(x\) define its age \(a_t(x)\) after the first \(t\) cuts by
+\[
+ a_0(x)=0,\qquad
+ a_{t+1}(x)=
+ \begin{cases}
+  0, & x\in s_t,\\
+  a_t(x)+1, & x\notin s_t.
+ \end{cases}
+\]
+For common growth rate \(r\), height just before the cut on day \(t+1\) is \((a_t(x)+1)r\). The greatest length of a consecutive run of missed days, multiplied by \(r\), instead measures the worst height just \emph{after} cutting. We give both values because the displayed recurrence-time expression in \refp, Section 2, counts such runs. The two conventions have the same unboundedness conclusion.
+
+\lead{Proposition 6.} \emph{For every common rate \(0\le r\le w_k/n_k\), the optimal pre-cut and post-cut heights are, respectively,}
+\[
+             (k+1)r\qquad\text{and}\qquad kr .
+\]
+
+\lead{Proof.} Take any starting index \(u\ge0\) and consider the \(k\) cuts \(s_u,\ldots,s_{u+k-1}\). They do not cover \(E_k\), by Lemma 4. Some point \(x\) has \(a_{u+k}(x)=a_u(x)+k\ge k\). This gives both lower bounds, including after an arbitrary initial segment. For \(k=0\) take the empty block and any point.
+
+Repeat a cover of size \(k+1\) from Lemma 4 in cyclic order. Every block of \(k+1\) consecutive cuts contains each cover member, hence hits every point. Before completing a first period, the age is at most the number of elapsed cuts; subsequently, a hit in the last \(k+1\) cuts keeps it at most \(k\). Both bounds hold for the same infinite schedule. \qend
+
+\lead{Proof of Theorem 1.} Apply Corollary 3 and Lemma 5 and substitute \(r=1-1/D\) in Proposition 6. More explicitly, for any proposed bound \(B=f(2)\), use \(D=2\), \(k=2B+1\). Even the smaller optimum is \(B+1/2>B\). This argument only evaluates \(f\) at the positive integer 2. \qend
+
+\lead{Size of the examples.} At fixed \(D\), (4) gives \(k=\log_2\!\log_{D+1}(Dn_k+1)\). Thus the height grows on the order of \(\log\log n_k\) along this family; we do not assert a matching upper bound for 2-systems. The table shows the first few instances at \(D=2\), \(r=1/2\).
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r|rrrrr}
+depth \(k\) & 0 & 1 & 2 & 3 & 4\\ \hline
+points \(n_k\) & 1 & 4 & 40 & 3,280 & 21,523,360\\
+largest cut \(w_k\) & 1 & 3 & 27 & 2,187 & 14,348,907\\
+optimal pre-cut height & \(1/2\)&1&\(3/2\)&2&\(5/2\)
+\end{tabular}
+\end{center}
+
+\newpage
+\sct{5}{Scope and verification}
+\lead{Relation to earlier lower bounds.} The cover obstruction is also used in \refp, Section 4.2. A large integral covering number and a small fractional one are not by themselves enough to answer Open Problem 2. What is needed here is simultaneous control of maximal sets in \emph{every} restriction. The recursive rule (2) and the extra unit in (3) give this control. We do not require the system to be an intersection of a fixed number of matroids, a more specific hypothesis than (1).
+
+For example, already at depth two take a restriction with two points in one top-level copy and one in each of the other copies. All those slices are legal. A maximal independent subset omitting the doubleton has size \(b-1\); one omitting a singleton and taking all the other points has size \(b\). The same restriction survives in one copy at every greater depth. Thus these examples do not violate the matroid theorem.
+
+\lead{Formal proof.} The accompanying seven source modules use Lean 4.33.1 and Mathlib v4.33.1. In the namespace \texttt{Thicket.System}, the program of the proof is as follows.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{Plant} defines legal cuts, restriction maximality, the pairwise size inequality, and normalization by weights on \emph{all} subsets, zero off the legal cuts. The construction uses finite products, not a list of independently checked examples.
+\item \texttt{Locks} proves (3) and the restriction bound. \texttt{Colours} establishes both sides of the cover count. \texttt{Deck} gives a symmetric family of maximum cuts; \texttt{Mixing} proves \texttt{uniform\_rates}, including the converse by averaging.
+\item \texttt{Season} proves \texttt{optimal\_ages} and \texttt{exact\_height} for all times. \texttt{Unbounded} proves \texttt{sharp}, \texttt{counter} and \texttt{no\_function}. The last statement refutes a bound even on the constant-rate subclass, which suffices for the original question.
+\end{itemize}
+
+For the rate used in Theorem 1 the code proves \(Dn_k+1\le n_k+Dw_k\) directly, and gives elementary doubly exponential bounds on size. The closed forms (4), fractional-cover interpretation and logarithmic notation are deductions here, not separate formalization claims.
+
+\lead{Exact checks.} A finite-state counter tracks all pairs \(I\subseteq S\) by legality, occupancy and extendibility. A second count tracks the support of each tuple of covering cuts: the parent support is the union of the child supports and legality requires empty intersection. An independent tuple-based implementation constructs the entire incidence matrix for selected small instances, verifies rational marginals and tests two periods of a partition schedule. These finite checks supplement the proof rather than extrapolating from examples.
+
+\lead{Reference}\par
+{\small [1] Mirabel Mendoza-Cadena, Arturo Merino, Mads Anker Nielsen and Kevin Schewior. \emph{Combinatorial Perpetual Scheduling: Existence and Computation of Low-Height Schedules}. ICALP 2026, LIPIcs 374, 142:1--142:23. \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.142}{doi:10.4230/LIPIcs.ICALP.2026.142}. Section 5, Open Problem 2, p.~142:21. Full version: \href{https://arxiv.org/abs/2602.11826v2}{arXiv:2602.11826v2}, Open Problem 6.2.\par}
+\smallskip
+{\footnotesize\color{ink}AI assistance was used in developing the arguments, formal proofs, checks and exposition. This is a preprint, not a peer-reviewed publication.\par}
+\end{document}

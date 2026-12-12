@@ -1,0 +1,14 @@
+{
+  "title": "Unbounded Bamboo Heights in 2-Systems",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>A negative answer to ICALP 2026 article 142 Open Problem 2. The optimal height for combinatorial bamboo garden trimming is unbounded even in 2-systems with the common feasible rate 1/2, under either of two timing conventions.</p><p>Seven Lean 4.33.1 modules and 22 standard-only probes prove the recursive construction and its exact height. Independently cold replayed with both exact Python checks.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}

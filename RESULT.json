@@ -1,0 +1,37 @@
+{
+  "status": "SOLVED",
+  "headline": "No function of ℓ bounds normalized CBGT height on ℓ-systems, even at ℓ=2 and common growth 1/2.",
+  "source": "10.4230/LIPIcs.ICALP.2026.142, Section 5, Open Problem 2",
+  "theorems": [
+    "Thicket.System.forest_sparse",
+    "Thicket.System.forest_colours",
+    "Thicket.System.uniform_rates",
+    "Thicket.System.optimal_ages",
+    "Thicket.System.exact_height",
+    "Thicket.System.sharp",
+    "Thicket.System.counter",
+    "Thicket.System.no_function"
+  ],
+  "lean_files": [
+    "lean/Plant.lean",
+    "lean/Locks.lean",
+    "lean/Colours.lean",
+    "lean/Deck.lean",
+    "lean/Mixing.lean",
+    "lean/Season.lean",
+    "lean/Unbounded.lean"
+  ],
+  "verify_cmd": "python3 -B verification/states.py && python3 -B verification/literal.py && (cd lean && lake exe cache get && lake build Thicket)",
+  "scope": "The negative answer is unconditional. This does not address matroid implementation (Open Problem 1) or the exact worst-case asymptotic height as a function of the ground set size.",
+  "verification": {
+    "lean": "4.33.1",
+    "mathlib": "v4.33.1",
+    "reports": 22,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "independent_replay": "Seven modules rebuilt in a separate directory; both Python output logs reproduced byte for byte."
+  }
+}

@@ -1,0 +1,31 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [1018/1025] Built Plant (1.4s)
+info: Plant.lean:136:0: 'Thicket.System.two_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plant.lean:137:0: 'Thicket.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plant.lean:138:0: 'Thicket.System.size_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1019/1025] Built Deck (1.4s)
+info: Deck.lean:99:0: 'Thicket.System.next_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deck.lean:100:0: 'Thicket.System.forest_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1020/1025] Built Locks (1.4s)
+info: Locks.lean:117:0: 'Thicket.System.near_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Locks.lean:118:0: 'Thicket.System.next_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Locks.lean:119:0: 'Thicket.System.forest_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1021/1025] Built Colours (1.2s)
+info: Colours.lean:84:0: 'Thicket.System.next_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Colours.lean:85:0: 'Thicket.System.next_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Colours.lean:86:0: 'Thicket.System.forest_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1022/1025] Built Mixing (1.4s)
+info: Mixing.lean:82:0: 'Thicket.System.uniform_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mixing.lean:83:0: 'Thicket.System.standard_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1023/1025] Built Season (1.3s)
+info: Season.lean:101:0: 'Thicket.residues' depends on axioms: [propext, Quot.sound]
+info: Season.lean:102:0: 'Thicket.cycle_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Season.lean:103:0: 'Thicket.System.optimal_ages' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Season.lean:104:0: 'Thicket.System.exact_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1024/1025] Built Unbounded (1.5s)
+info: Unbounded.lean:77:0: 'Thicket.System.upper_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Unbounded.lean:78:0: 'Thicket.System.lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Unbounded.lean:79:0: 'Thicket.System.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Unbounded.lean:80:0: 'Thicket.System.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Unbounded.lean:81:0: 'Thicket.System.no_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1025 jobs).

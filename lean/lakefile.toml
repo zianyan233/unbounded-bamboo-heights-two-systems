@@ -1,0 +1,13 @@
+name = "cbgt_rank"
+version = "1.0.0"
+defaultTargets = ["Thicket"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Thicket"
+roots = ["Plant","Locks","Colours","Deck","Mixing","Season","Unbounded"]
+leanOptions = {warningAsError = true}

@@ -1,0 +1,13 @@
+D=2 k=0 n=1 matrix=1 width=1 rate=1/2 atom=1/2 extra_empty=1/2 pre=1/2 post=0
+D=2 k=1 n=4 matrix=16 width=3 rate=1/2 atom=1/6 extra_empty=1/3 pre=1 post=1/2
+D=2 k=2 n=40 matrix=1600 width=27 rate=1/2 atom=1/54 extra_empty=7/27 pre=3/2 post=1
+D=2 k=3 n=3280 matrix=10758400 width=2187 rate=1/2 atom=1/4374 extra_empty=547/2187 pre=2 post=3/2
+D=3 k=0 n=1 matrix=1 width=1 rate=2/3 atom=2/3 extra_empty=1/3 pre=2/3 post=0
+D=3 k=1 n=5 matrix=25 width=4 rate=2/3 atom=1/6 extra_empty=1/6 pre=4/3 post=2/3
+D=3 k=2 n=85 matrix=7225 width=64 rate=2/3 atom=1/96 extra_empty=11/96 pre=2 post=4/3
+D=7 k=0 n=1 matrix=1 width=1 rate=6/7 atom=6/7 extra_empty=1/7 pre=6/7 post=0
+D=7 k=1 n=9 matrix=81 width=8 rate=6/7 atom=3/28 extra_empty=1/28 pre=12/7 post=6/7
+D=7 k=2 n=585 matrix=342225 width=512 rate=6/7 atom=3/1792 extra_empty=37/1792 pre=18/7 post=12/7
+D=100 k=0 n=1 matrix=1 width=1 rate=99/100 atom=99/100 extra_empty=1/100 pre=99/100 post=0
+D=100 k=1 n=102 matrix=10404 width=101 rate=99/100 atom=99/10100 extra_empty=1/5050 pre=99/50 post=99/100
+PASS: all listed cut matrices and schedules, both height conventions.

@@ -1,0 +1,14 @@
+D=2 k=0 n=1 pairs=3^1 maximal=2 min_slack=1 rank=1 covers=0,1
+D=2 k=1 n=4 pairs=3^4 maximal=19 min_slack=1 rank=3 covers=0,0,50
+D=2 k=2 n=40 pairs=3^40 maximal=32314492586377 min_slack=1 rank=27 covers=0,0,0,101bits:f1af660586ebe142
+D=2 k=3 n=3280 pairs=3^3280 maximal=3682bits:69cf440fc9f35d73 min_slack=1 rank=2187 covers=0,0,0,0,11777bits:2deb24c98983b649
+D=3 k=0 n=1 pairs=3^1 maximal=2 min_slack=1 rank=1 covers=0,1
+D=3 k=1 n=5 pairs=3^5 maximal=36 min_slack=1 rank=4 covers=0,0,180
+D=3 k=2 n=85 pairs=3^85 maximal=92bits:27922fb1b388a59a min_slack=1 rank=64 covers=0,0,0,227bits:8147f2b6ed4644fd
+D=3 k=3 n=21845 pairs=3^21845 maximal=23432bits:41b53ae3abee3fa0 min_slack=1 rank=16384 covers=0,0,0,0,82105bits:d97314374cfa0659
+D=7 k=0 n=1 pairs=3^1 maximal=2 min_slack=1 rank=1 covers=0,1
+D=7 k=1 n=9 pairs=3^9 maximal=520 min_slack=1 rank=8 covers=0,0,18660
+D=7 k=2 n=585 pairs=3^585 maximal=593bits:6f0891bed9760095 min_slack=1 rank=512 covers=0,0,0,1626bits:3217216086b7e1ee
+D=100 k=0 n=1 pairs=3^1 maximal=2 min_slack=1 rank=1 covers=0,1
+D=100 k=1 n=102 pairs=3^102 maximal=103bits:3f6dcd85de2242dd min_slack=1 rank=101 covers=0,0,162bits:3387120aa5b17290
+PASS: all restrictions, extension states and covering tuples in each listed instance.
